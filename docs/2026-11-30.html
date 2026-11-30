@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>레이와 매너 — 히토코토</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#ECEBE6; --ink:#1D1C1B; --accent:#C2452D; --muted:#a8a39a; --hair:#F2F1EE;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    padding: 48px 16px 80px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-bottom: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--accent); text-decoration: none;
+  }
+  .back:hover { opacity: 0.7; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.07);
+  }
+  /* 상단 타이틀 밴드 — 메인(index) card-header와 동일 언어 */
+  .masthead { padding: 30px 32px 24px; border-bottom: 1px solid var(--hair); }
+  .masthead .vol {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent);
+  }
+  .masthead h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; margin-top: 8px; }
+  .masthead h1 .ja { color: var(--muted); font-weight: 400; font-size: 1.05rem; margin-left: 10px; }
+  .masthead .meta {
+    color: #bbb; font-size: 0.76rem; font-family: 'JetBrains Mono', monospace; margin-top: 10px;
+  }
+  /* 섹션 헤더 — 테라코타 왼쪽 라인 + 모노 키커 */
+  .section { padding: 26px 32px 4px; border-top: 1px solid var(--hair); }
+  .section:first-of-type { border-top: none; padding-top: 22px; }
+  .section-head { position: relative; padding-left: 16px; margin-bottom: 4px; }
+  .section-head::before {
+    content: ""; position: absolute; left: 0; top: 2px; bottom: 2px;
+    width: 3px; border-radius: 2px; background: var(--accent);
+  }
+  .section-head .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); display: block;
+  }
+  .section-head h2 { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.01em; margin-top: 3px; }
+  .body { padding: 14px 32px 24px 48px; }
+  .section + .body { padding-top: 0; }
+  .body > * + * { margin-top: 14px; }
+  p { font-size: 0.93rem; color: #333; }
+  p.tip {
+    background: #F4F1EA;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 0.88rem;
+    color: #444;
+  }
+  ul { padding-left: 18px; }
+  ul li { font-size: 0.93rem; color: #333; margin-bottom: 9px; }
+  ul li:last-child { margin-bottom: 0; }
+  ul li::marker { color: var(--accent); }
+  pre {
+    background: #F7F6F2;
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-family: 'Noto Sans KR', monospace;
+    font-size: 0.85rem;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #333;
+  }
+  blockquote {
+    margin: 0;
+    background: #F7F6F2;
+    border: 1px solid var(--hair);
+    border-left: 3px solid #C9A24B;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: #333;
+  }
+  code.lv {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: #F0EDE6;
+    border: 1px solid var(--hair);
+    color: #9A6B1A;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 9px;
+    vertical-align: middle;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .video-wrap { position: relative; padding-top: 56.25%; border-radius: 8px; overflow: hidden; border: 1px solid var(--hair); margin: 14px 0 6px; }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-cap { font-size: 0.82em; color: var(--muted); margin-bottom: 14px; }
+  .table-wrap { border-radius: 8px; overflow: hidden; border: 1px solid var(--hair); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th {
+    background: #F4F3EF;
+    color: #777;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--hair);
+    color: #333;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #FAFAF8; }
+  code {
+    background: #F0EEE9;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.85em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer {
+    background: #F7F6F2;
+    border-top: 1px solid var(--hair);
+    padding: 20px 32px;
+    font-size: 0.8rem;
+    color: #999;
+    line-height: 1.7;
+  }
+  footer a {
+    background: #F0EEE9; border-radius: 4px; padding: 1px 6px;
+    font-size: 0.85em; font-family: 'JetBrains Mono', monospace;
+    text-decoration: none; color: var(--accent);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 아카이브</a>
+    <div class="card">
+      <div class="masthead">
+        <span class="vol">VOL.28</span>
+        <h1>레이와 매너<span class="ja">令和のマナー</span></h1>
+        <div class="meta">2026 · 11 / 30</div>
+      </div>
+<div class="section"><div class="section-head"><span class="kicker">INTRO</span><h2>👋 안녕하세요, 히토코토 구독자 여러분!</h2></div></div>
+<div class="body">
+<p>회사에서 메시지를 보낼 때, 문장 끝에 점을 찍을지 말지 고민해 본 적 없으신가요?<br>이번 주는 시대와 함께 달라지는 일본의 <b>레이와 매너(令和のマナー・れいわのマナー)</b> 이야기예요.</p>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">STORY</span><h2>🕰️ 매너에도 세대교체가 찾아왔어요</h2></div></div>
+<div class="body">
+<p>일본에서는 시대를 연호로 기억해요.<br>예를 들어 쇼와스럽다(昭和っぽい) 고 하면 어딘가 옛날 느낌이라는 뜻이고, 2019년에 시작된 레이와(令和)는 '요즘'을 가리키는 말이죠.<br>🗞️ 히토코토 연호 편 다시 보기는 <a href="https://frombella.github.io/hitokoto/2026-05-11.html" target="_blank" rel="noopener"><b>여기</b></a><br><br>일하는 방식도 사는 방식도 달라진 레이와 — 사무실의 메시지 하나부터 현관 앞 택배, 거리의 풍경까지, 매너의 기준이 빠르게 바뀌고 있어요.<br>하지만 형식은 변해도 상대를 배려하는 마음이라는 본질은 그대로예요. 달라진 건 '무엇이 배려인가' 하는 기준이죠.<br><br>그럼 오늘은 레이와 시대의 새로운 기준들을 하나씩 살펴볼게요.</p>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>🫢 마침표를 붙였을 뿐인데 괴롭힘이라고요?</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　문장 끝 「。」 는 당연한 습관</li>
+<li><b>요즘은</b>　젊은 세대에겐 차갑고 화난 느낌</li>
+<li><b>키워드</b>　マルハラ (마침표 하라스먼트)</li>
+</ul>
+<pre>요즘 젊은 세대는 채팅을 할 때 문장을 마침표 없이 끝내거나 이모티콘으로 맺는 게 보통이에요.
+그래서 「わかりました。」 처럼 「。」 로 딱 끝나는 메시지를 받으면, 선을 긋는 듯한 차가움이나 '화가 났나?' 하는 압박을 느낀다고 해요. 이게 바로 '마루하라(마침표 하라스먼트)' 논쟁이죠.
+물론 어른 세대에선 '문장 끝에 마침표는 당연한 건데 그게 왜?' 라는 반론도 많아요.
+정답이 있는 문제는 아니지만, 요즘은 이모티콘으로 부드럽게 끝맺는 사람이 늘고 있답니다.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>💬 상사에게 스탬프 답장, 괜찮을까?</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　상사의 메시지엔 반드시 문장으로 답장</li>
+<li><b>요즘은</b>　스탬프 하나로 답하는 사람도</li>
+<li><b>키워드</b>　スタンプ返信 (스탬프 답장)</li>
+</ul>
+<pre>스탬프는 LINE 등 일본 메신저에서 쓰는 큼직한 스티커로, 한국의 카카오톡 이모티콘에 해당해요. 짧은 텍스트가 들어간 비즈니스용 스탬프도 많죠.
+친구 사이라면 당연한 스탬프 답장이 상사에게도 괜찮은지는 일본 방송에서도 다뤄질 만큼 뜨거운 주제예요.
+한 조사에서는 60%가 신경 쓰인다는 반응이었지만, 오히려 대화가 빨라서 좋다며 반기는 상사도 늘고 있어요.
+그래서 요즘 통하는 절충안은 「承知しました！(알겠습니다!)」 하고 짧게 답한 뒤 스탬프를 곁들이는 방식 — 정중함과 가벼움을 둘 다 챙기는 거죠.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>📝 수첩 대신 스마트폰 메모, 실례일까?</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　메모는 수첩에 손으로 쓰는 게 기본</li>
+<li><b>요즘은</b>　스마트폰 메모가 더 빠르고 정확</li>
+<li><b>키워드</b>　スマホでメモ (스마트폰으로 메모)</li>
+</ul>
+<pre>수첩에 손으로 적는 문화가 뿌리 깊은 일본에선, 상사가 말하는 중에 스마트폰을 꺼내면 아직 딴짓하는 것처럼 보이기 쉬워요.
+한 조사에서 '신경 쓰이는 행동' 1위가 회의 중 스마트폰 만지기였을 정도죠.
+하지만 디지털 세대에겐 스마트폰이 가장 빠르고 확실한 메모장이에요.
+그래서 「スマホでメモしてもいいですか？(스마트폰으로 메모해도 될까요?)」 하고 한마디 묻는 게 요즘의 절충안이랍니다.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>📞 갑자기 울리는 전화가 무섭다?</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　메일보다 전화가 정중한 인사</li>
+<li><b>요즘은</b>　예고 없는 전화는 부담</li>
+<li><b>키워드</b>　今、お電話よろしいですか？(지금 전화 괜찮으세요?)</li>
+</ul>
+<pre>채팅에 익숙한 젊은 세대에게, 예고 없이 걸려 오는 전화는 하던 일을 전부 멈추라는 신호처럼 느껴진다고 해요.
+그래서 전화하기 전에 채팅으로 「今、お電話よろしいですか？(지금 전화 괜찮으세요?)」 하고 한마디 묻는 것이 새로운 배려로 자리 잡았어요.
+'메일보다 전화가 정중하다'고 배우던 시절과는 정반대가 된 셈이죠.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>📦 택배는 문 앞에 놓아 주세요</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　택배는 직접 받고 도장이나 사인하는 게 기본</li>
+<li><b>요즘은</b>　'문 앞에 놓아 주세요'가 기본 옵션</li>
+<li><b>키워드</b>　置き配 (문 앞 배송)</li>
+</ul>
+<pre>오키하이(置き配・おきはい) 는 대면 없이 현관 앞 등 지정한 장소에 택배를 두고 가는 배송 방식이에요.
+한국에선 익숙한 풍경이지만, 택배 기사에게 물건을 직접 건네받아서 확인하는 게 당연하던 일본에선 꽤 큰 변화랍니다.
+재택근무와 1인 가구가 늘고 배송 기사 부족 문제까지 겹치면서, 이제는 인터넷 쇼핑의 표준 옵션으로 자리 잡았어요.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>🚬 어디서나 피우던 시대는 끝났어요</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　카페에서도 식당에서도 담배는 자유</li>
+<li><b>요즘은</b>　실내는 원칙 금연, 흡연소를 찾아다니는 시대</li>
+<li><b>키워드</b>　喫煙所 (흡연소)</li>
+</ul>
+<pre>한때 일본은 '흡연자의 천국'으로 불릴 만큼 어디서나 담배를 피울 수 있는 나라였어요.
+하지만 2020년 4월 개정 건강증진법이 전면 시행되면서, 음식점을 포함한 실내는 원칙 금연이 됐죠. 단, 예전부터 영업해 온 소규모 가게는 예외라, 지금도 실내에서 흡연이 가능한 공간이 남아 있어요.
+걸으면서 피우는 담배도 많은 도시에서 조례로 금지돼, 이제는 거리 곳곳의 흡연소(喫煙所・きつえんじょ) 를 찾아가는 게 기본이에요.
+피우는 사람의 자유보다 연기를 마시지 않을 자유가 먼저 — 이것도 레이와에 자리 잡은 배려랍니다.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">POINTS</span><h2>🙅 '손님은 신'은 이제 옛말이에요</h2></div></div>
+<div class="body">
+<ul>
+<li><b>그때는</b>　무리한 요구도 참는 게 서비스</li>
+<li><b>요즘은</b>　직원을 지키는 게 우선</li>
+<li><b>키워드</b>　カスハラ (고객 하라스먼트)</li>
+</ul>
+<pre>카스하라(カスハラ) 는 '커스터머 하라스먼트'의 준말로, 고객의 폭언이나 지나친 요구를 가리키는 말이에요.
+「お客様は神様です(손님은 신입니다)」 라는 말이 태어난 나라답게, 일본 서비스업은 오랫동안 손님에게 무조건 맞추는 게 미덕이었어요.
+하지만 2025년 4월, 도쿄도에서 전국 최초로 카스하라 방지 조례가 시행됐고, '악질적인 요구에는 대응하지 않겠다'고 선언하는 기업도 늘고 있어요.
+참는 것이 아니라 선을 긋는 것 — 일하는 사람을 지키는 쪽으로, 배려의 방향이 바뀌고 있답니다.</pre>
+</div>
+<div class="section"><div class="section-head"><span class="kicker">VIDEO</span><h2>📺 레이와 매너, 영상으로 더 보기</h2></div></div>
+<div class="body">
+<p>이번 호에서 다룬 스탬프 답장과 스마트폰 메모 논쟁, 실제 일본 직장인들의 인터뷰로 만나볼 수 있는 뉴스 영상이에요.<br>뉴스 특유의 또렷한 일본어라 듣기 연습용으로도 좋아요. 아래에서 바로 재생해 보세요!</p>
+<div class="video-wrap"><iframe src="https://www.youtube.com/embed/5v5Upbs0c5M" title="上司にスタンプ返信、スマホでメモはあり？【Nスタ】" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div><p class="video-cap">▶ 上司にスタンプ返信、スマホでメモはあり？【Nスタ】</p>
+<p>여러분이 가장 공감한 레이와 매너는 무엇인가요?<br>다음 주 월요일에 또 다른 일본어 한 마디로 찾아올게요!</p>
+</div>
+<footer>👾 Hitokoto | 매주 월요일 발행<br>이번 호 어떠셨나요? 뉴스레터 구독을 원하시면 <a href="https://forms.gle/CJ76h8Uk6wwNTjtw9">여기</a>를 눌러주세요.</footer>
+    </div>
+  </div>
+</body>
+</html>
