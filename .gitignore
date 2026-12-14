@@ -1,6 +1,6 @@
 .env
 node_modules/
-subscribers.csv
+subscribers.csv*
 .claude/
 .DS_Store
 bot.log
@@ -10,6 +10,8 @@ sent-history.json
 COMMANDS.md
 send.js
 bot.js
+watchdog.js
+bot-heartbeat.json
 generate-archive.js
 newsletters/
 !newsletters/archive/
